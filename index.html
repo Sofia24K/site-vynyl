@@ -5,15 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Wax &amp; Needle - vinil shop</title>
 
-  <!-- Рукописний шрифт для назви магазину -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <div class="page">
 
-    <!-- Шапка: платівка та назва магазину -->
+    <!-- Шапка магазину -->
     <header class="header">
       <div class="record"></div>
       <div class="header__text">
@@ -22,18 +24,16 @@
       </div>
     </header>
 
-    <!-- Сітка карток товарів -->
     <main class="products">
 
       <!-- Картка 1 -->
       <div class="card" data-id="01">
-        <div class="card__img"><img src="img/album1.avif" alt="FTL: Faster Than Light"></div>
-        <h4 class="card__title">FTL: Faster Than Light</h4>
+        <div class="card__img"><img src="img/album1.avif" alt="Платівка"></div>
+        <h4 class="card__title">Платівка</h4>
 
         <div class="details-wrapper">
           <div class="price">1200 грн.</div>
 
-          <!-- Лічильник товару (окремий для кожної картки) -->
           <div class="items counter-wrapper">
             <div class="items__control" data-action="minus">-</div>
             <div class="items__current" data-counter>1</div>
@@ -41,7 +41,7 @@
           </div>
         </div>
 
-        <button class="btn-cart" type="button">В кошик</button>
+        <button class="btn-cart" type="button" data-cart>В кошик</button>
       </div>
 
       <!-- Картка 2 -->
@@ -59,7 +59,7 @@
           </div>
         </div>
 
-        <button class="btn-cart" type="button">В кошик</button>
+        <button class="btn-cart" type="button" data-cart>В кошик</button>
       </div>
 
       <!-- Картка 3 -->
@@ -77,7 +77,7 @@
           </div>
         </div>
 
-        <button class="btn-cart" type="button">В кошик</button>
+        <button class="btn-cart" type="button" data-cart>В кошик</button>
       </div>
 
       <!-- Картка 4 -->
@@ -95,10 +95,26 @@
           </div>
         </div>
 
-        <button class="btn-cart" type="button">В кошик</button>
+        <button class="btn-cart" type="button" data-cart>В кошик</button>
       </div>
 
     </main>
+
+    <!-- Кошик -->
+    <section class="cart">
+      <h2 class="cart__title">Кошик</h2>
+      <p class="cart__empty" data-cart-empty>Кошик порожній</p>
+
+      <div class="cart-wrapper"></div>
+
+      <div class="cart__order none" data-cart-order>
+        <div class="cart__total">До сплати: <span class="total-price">0</span> грн.</div>
+
+        <h3 class="order__title">Оформити замовлення</h3>
+        <input class="order__input" type="text" placeholder="Ваш номер телефону">
+        <button class="order__btn" type="button">Замовити</button>
+      </div>
+    </section>
 
   </div>
 

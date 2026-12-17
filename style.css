@@ -5,30 +5,28 @@
 
 body {
   margin: 0;
-  background-color: #1e1e1e;          /* колір фону сторінки з Figma */
+  background-color: #1e1e1e;          /* колір фону сторінки*/
   font-family: Arial, sans-serif;
   color: #fff;
 }
 
-/* Головна колонка з темно-червоним фоном */
 .page {
   max-width: 703px;
   min-height: 843px;
   margin: 0 auto;
+  padding-top: 59px;                   
   padding-bottom: 40px;
   background-color: #4a0f0f;
 }
 
-/* ===== Шапка ===== */
 .header {
-  position: relative;                  /* щоб платівка позиціювалась відносно шапки */
+  position: relative;                  
   width: 94%;
-  height: 108px;
-  margin-top: 59px;
-  background-color: #1a1523;           /* темна смуга з назвою */
+  min-height: 108px;
+  background-color: #1a1523;           
 }
 
-/* Платівка, намальована за допомогою CSS */
+/* Платівка */
 .record {
   position: absolute;
   left: -4px;
@@ -38,22 +36,19 @@ body {
   border-radius: 50%;
   border: 2px solid #9a9a9a;
   background:
-    /* центральна етикетка: червоне коло з отвором */
     radial-gradient(circle, #111 0 3%, #8b1015 4% 17%, #111 18% 20%, transparent 21%),
-    /* борозенки платівки */
     repeating-radial-gradient(circle, #0b0b0b 0 2px, #222 3px 4px);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
 }
 
-/* Текст у шапці */
 .header__text {
-  padding-left: 197px;                 /* відступ від платівки */
+  padding-left: 197px;                
   padding-top: 4px;
 }
 
 .logo {
   margin: 0;
-  font-family: 'Great Vibes', cursive;
+  font-family: 'Great Vibes', 'Brush Script MT', cursive;
   font-size: 64px;
   font-weight: normal;
   line-height: 1.1;
@@ -61,11 +56,11 @@ body {
 
 .logo-sub {
   margin: -4px 0 0;
-  font-family: 'Great Vibes', cursive;
+  font-family: 'Great Vibes', 'Brush Script MT', cursive;
   font-size: 24px;
 }
 
-/* ===== Сітка карток ===== */
+/* Сітка карток */
 .products {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -73,7 +68,7 @@ body {
   padding: 50px 75px 0;
 }
 
-/* ===== Картка товару ===== */
+/* Картка товару */
 .card {
   background-color: #1d1b2b;
   border-radius: 24px;
@@ -99,7 +94,6 @@ body {
   font-weight: normal;
 }
 
-/* Ряд: ціна зліва, лічильник справа */
 .details-wrapper {
   display: flex;
   justify-content: space-between;
@@ -111,7 +105,7 @@ body {
   font-size: 15px;
 }
 
-/* ===== Лічильник ===== */
+/* Лічильник */
 .items {
   display: flex;
   align-items: center;
@@ -121,13 +115,13 @@ body {
 .items__control {
   width: 26px;
   height: 26px;
-  line-height: 24px;                   /* центруємо знак по вертикалі */
+  line-height: 24px;                   
   text-align: center;
   font-size: 18px;
   border: 1px solid #d9d9d9;
   border-radius: 50%;
   cursor: pointer;
-  user-select: none;                   /* текст не виділяється при частих кліках */
+  user-select: none;                   
 }
 
 .items__control:hover {
@@ -142,7 +136,7 @@ body {
   font-weight: bold;
 }
 
-/* ===== Кнопка "В кошик" ===== */
+/* Кнопка "В кошик" */
 .btn-cart {
   width: 100%;
   height: 28px;
@@ -158,24 +152,155 @@ body {
   background-color: #fff;
 }
 
-/* ===== Адаптивність: на вузьких екранах одна колонка ===== */
+.btn-cart:focus-visible,
+.order__btn:focus-visible,
+.order__input:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Кошик */
+.cart {
+  margin: 40px 75px 0;
+  padding: 20px;
+  background-color: #1d1b2b;
+  border-radius: 24px;
+}
+
+.cart__title {
+  margin: 0 0 15px;
+  font-size: 22px;
+  font-weight: normal;
+}
+
+.cart__empty {
+  margin: 0 0 10px;
+  color: #aaa;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px 0;
+  border-bottom: 1px solid #3a3750;
+}
+
+.cart-item__img {
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  background-color: #fff;
+}
+
+.cart-item__img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cart-item__title {
+  flex: 1;                              
+  font-size: 16px;
+}
+
+.cart-item__price {
+  min-width: 90px;
+  text-align: right;
+}
+
+.items--small .items__control {
+  width: 22px;
+  height: 22px;
+  line-height: 20px;
+  font-size: 15px;
+}
+
+.cart__total {
+  margin-top: 15px;
+  text-align: right;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.none {
+  display: none !important;
+}
+
+.order__title {
+  margin: 20px 0 10px;
+  font-size: 18px;
+  font-weight: normal;
+}
+
+.order__input {
+  width: 100%;
+  height: 32px;
+  padding: 0 12px;
+  margin-bottom: 10px;
+  border: none;
+  border-radius: 16px;
+  font-size: 14px;
+}
+
+.order__btn {
+  width: 100%;
+  height: 32px;
+  border: none;
+  border-radius: 16px;
+  background-color: #d9d9d9;
+  color: #222;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.order__btn:hover {
+  background-color: #fff;
+}
+
+/* Адаптивність */
 @media (max-width: 600px) {
   .products {
     grid-template-columns: 1fr;
     padding: 40px 20px 0;
   }
 
+  .cart {
+    margin: 30px 20px 0;
+  }
+
   .logo {
-    font-size: 40px;
+    font-size: 36px;
   }
 
   .header__text {
     padding-left: 150px;
+    padding-bottom: 8px;
   }
 
   .record {
     width: 140px;
     height: 140px;
     top: -16px;
+  }
+
+  .cart-item {
+    gap: 10px;
+  }
+
+  .cart-item__img {
+    width: 44px;
+    height: 44px;
+  }
+
+  .cart-item__title {
+    font-size: 14px;
+  }
+
+  .cart-item__price {
+    min-width: 0;
+    font-size: 14px;
+    white-space: nowrap;
   }
 }
